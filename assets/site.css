@@ -16,22 +16,22 @@
   src: url(fonts/fredoka-latin-600-normal.woff2) format('woff2');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
-/* fredoka-latin-ext-700-normal */
+/* nunito-latin-ext-800-normal */
 @font-face {
-  font-family: 'Fredoka';
+  font-family: 'Nunito';
   font-style: normal;
   font-display: swap;
-  font-weight: 700;
-  src: url(fonts/fredoka-latin-ext-700-normal.woff2) format('woff2');
+  font-weight: 800;
+  src: url(fonts/nunito-latin-ext-800-normal.woff2) format('woff2');
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
-/* fredoka-latin-700-normal */
+/* nunito-latin-800-normal */
 @font-face {
-  font-family: 'Fredoka';
+  font-family: 'Nunito';
   font-style: normal;
   font-display: swap;
-  font-weight: 700;
-  src: url(fonts/fredoka-latin-700-normal.woff2) format('woff2');
+  font-weight: 800;
+  src: url(fonts/nunito-latin-800-normal.woff2) format('woff2');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 /* inter-latin-ext-400-normal */
@@ -110,7 +110,8 @@ LAYOUT: navy hero with title above the pass, then light bands: how it works, sou
   --soft: light-dark(#ffe9e4, #2a2440);
   --done: light-dark(#1f7a52, #4cc38a);
   --map-land: light-dark(#e8e0da, #2d3858);
-  --head: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --head: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --logo: "Fredoka", "Nunito", "Trebuchet MS", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 :root[data-theme="light"] { color-scheme: light; }
@@ -121,7 +122,7 @@ body { margin: 0; background: var(--bg); color: var(--ink); font: 16.5px/1.6 var
 img, svg { display: block; }
 a { color: var(--coral-ink); text-underline-offset: 3px; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
-h1, h2, h3 { font-family: var(--head); font-weight: 600; line-height: 1.1; text-wrap: balance; margin: 0; overflow-wrap: break-word; hyphens: auto; }
+h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1.1; text-wrap: balance; margin: 0; overflow-wrap: break-word; hyphens: auto; }
 /* long compound words (German "Fluggesellschaften") must never push the page sideways */
 body { overflow-wrap: break-word; }
 :lang(de) p, :lang(de) li, :lang(de) span, :lang(de) dd { hyphens: auto; }
@@ -134,7 +135,7 @@ p { margin: 0; }
 /* header */
 .top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 24px; min-height: 68px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 600 25px/1 var(--head); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 600 25px/1 var(--logo); }
 .brand svg { width: 38px; height: 38px; }
 .brand-text { display: flex; flex-direction: column; gap: 4px; }
 .brand-text small { font: 600 12px/1.15 var(--body); color: var(--muted); letter-spacing: .01em; white-space: nowrap; }
@@ -179,12 +180,12 @@ p { margin: 0; }
 .pass { --paper: #fffdfb; --pink: #1e2a4a; --pmuted: #6a7389; position: relative; width: min(860px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) 210px; background: var(--paper); color: var(--pink); border-radius: 26px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45), 0 2px 0 rgba(255, 255, 255, 0.6) inset; transform: rotate(-1.2deg); }
 .pass-main { padding: 26px 28px 24px; display: grid; gap: 18px; }
 .pass-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.pass-brand { display: flex; align-items: center; gap: 8px; font: 600 18px/1 var(--head); }
+.pass-brand { display: flex; align-items: center; gap: 8px; font: 600 18px/1 var(--logo); }
 .pass-brand svg { width: 26px; height: 26px; }
 .pass-tag { font-size: 12.5px; font-weight: 600; color: var(--pmuted); border: 1px solid #e7dcd4; border-radius: 999px; padding: 4px 10px; }
 .pass-route { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto; align-items: end; gap: 14px; }
 .pass-route .lbl, .pass dt, .stub .lbl { font-size: 12.5px; color: var(--pmuted); font-weight: 600; }
-.iata { display: block; font: 700 clamp(38px, 5vw, 54px)/1 var(--head); letter-spacing: 0.5px; }
+.iata { display: block; font: 800 clamp(38px, 5vw, 54px)/1 var(--head); letter-spacing: 0.5px; }
 .city { font-size: 14px; color: var(--pmuted); }
 .route-line { height: 2px; margin-bottom: 30px; background: repeating-linear-gradient(90deg, #d9cfc8 0 8px, transparent 8px 14px); position: relative; }
 .route-line svg { position: absolute; right: -2px; top: -11px; width: 24px; color: var(--coral); }
@@ -206,7 +207,7 @@ p { margin: 0; }
 .stub { position: relative; padding: 26px 22px; display: flex; flex-direction: column; justify-content: center; gap: 4px; border-left: 2px dashed #e2d6cd; }
 .stub::before, .stub::after { content: ""; position: absolute; left: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); }
 .stub::before { top: -12px; } .stub::after { bottom: -12px; }
-.stamp { display: inline-block; align-self: flex-start; margin: 4px 0 14px; padding: 8px 14px; border: 2.5px solid #1f7a52; border-radius: 10px; color: #1f7a52; font: 700 20px/1 var(--head); transform: rotate(-6deg); }
+.stamp { display: inline-block; align-self: flex-start; margin: 4px 0 14px; padding: 8px 14px; border: 2.5px solid #1f7a52; border-radius: 10px; color: #1f7a52; font: 800 20px/1 var(--head); transform: rotate(-6deg); }
 .stub b { font-size: 16px; }
 .stub span { font-size: 14px; color: #b83a2a; font-weight: 600; }
 @media (max-width: 720px) {
@@ -238,7 +239,7 @@ p { margin: 0; }
 .alt { background: var(--soft); }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
 .stat { background: var(--card); border-radius: 20px; padding: 20px 22px; border: 1px solid var(--line); }
-.stat b { display: block; font: 700 clamp(40px, 5vw, 56px)/1 var(--head); color: var(--coral-ink); }
+.stat b { display: block; font: 800 clamp(40px, 5vw, 56px)/1 var(--head); color: var(--coral-ink); }
 .stat span { font-weight: 600; }
 /* World map: covered countries in coral, the rest grey; outlines in the card colour. Units are the map's own (4000 wide). */
 .map { margin: 16px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: clamp(10px, 2.2vw, 26px) clamp(10px, 2.2vw, 26px) 16px; }
@@ -279,7 +280,7 @@ details.more .chips { margin-top: 14px; }
 .faq details { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; }
 .faq summary { cursor: pointer; font-weight: 700; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; font: 600 24px/1 var(--head); color: var(--coral-ink); }
+.faq summary::after { content: "+"; font: 800 24px/1 var(--head); color: var(--coral-ink); }
 .faq details[open] summary::after { content: "−"; }
 .faq p { margin-top: 10px; color: var(--muted); }
 
@@ -288,7 +289,7 @@ details.more .chips { margin-top: 14px; }
 .contact .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
 .contact h2 { color: var(--navy); }
 .contact p { margin-top: 8px; font-size: 17px; }
-.contact .mail { font: 600 clamp(22px, 3vw, 30px)/1.2 var(--head); color: var(--navy); background: #fff; padding: 14px 24px; border-radius: 16px; text-decoration: none; overflow-wrap: anywhere; }
+.contact .mail { font: 800 clamp(22px, 3vw, 28px)/1.2 var(--head); color: var(--navy); background: #fff; padding: 14px 24px; border-radius: 16px; text-decoration: none; overflow-wrap: anywhere; }
 
 /* legal pages */
 .doc { max-width: 760px; padding-block: clamp(44px, 6vw, 80px); }
