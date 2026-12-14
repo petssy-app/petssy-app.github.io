@@ -109,6 +109,7 @@ LAYOUT: navy hero with title above the pass, then light bands: how it works, sou
   --line: light-dark(#eee0d7, #28334f);
   --soft: light-dark(#ffe9e4, #2a2440);
   --done: light-dark(#1f7a52, #4cc38a);
+  --map-land: light-dark(#e8e0da, #2d3858);
   --head: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -239,6 +240,23 @@ p { margin: 0; }
 .stat { background: var(--card); border-radius: 20px; padding: 20px 22px; border: 1px solid var(--line); }
 .stat b { display: block; font: 700 clamp(40px, 5vw, 56px)/1 var(--head); color: var(--coral-ink); }
 .stat span { font-weight: 600; }
+/* World map: covered countries in coral, the rest grey; outlines in the card colour. Units are the map's own (4000 wide). */
+.map { margin: 16px 0 0; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: clamp(10px, 2.2vw, 26px) clamp(10px, 2.2vw, 26px) 16px; }
+.world { width: 100%; height: auto; }
+.world .rest { fill: var(--map-land); }
+.world .borders { fill: none; stroke: var(--card); stroke-width: 2.4; stroke-linejoin: round; }
+.world .on path, .world .on circle { fill: var(--coral); stroke: var(--card); stroke-width: 2.4; stroke-linejoin: round; transition: fill 0.15s; }
+.world .on circle { stroke-width: 5; }
+.world .on > :hover { fill: var(--coral-ink); }
+.map-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+.map-key span { display: inline-flex; align-items: center; gap: 8px; }
+.map-key span::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--coral); }
+.map-key .key-off::before { background: var(--map-land); }
+@media (max-width: 600px) {
+  .map { border-radius: 16px; padding-bottom: 12px; }
+  .world .on circle { r: 30px; stroke-width: 7; }
+  .map-key { font-size: 13.5px; }
+}
 .regions { columns: 3 300px; column-gap: 16px; margin-top: 20px; }
 .region { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px 22px; break-inside: avoid; margin-bottom: 16px; }
 .region h3 { font-size: 19px; margin-bottom: 12px; }
