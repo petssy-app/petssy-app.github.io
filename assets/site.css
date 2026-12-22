@@ -163,11 +163,32 @@ p { margin: 0; }
 /* hero */
 .hero { background: var(--navy); color: #fff; padding-block: clamp(48px, 7vw, 88px) 0; position: relative; overflow: hidden; }
 .hero .wrap { position: relative; }
-.soon { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255, 107, 91, 0.16); color: #ffc9c1; font-weight: 600; font-size: 14px; }
-.soon::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+.hero-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(28px, 5vw, 72px); align-items: center; }
+.available { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(76, 195, 138, 0.16); color: #bdf0d5; font-weight: 600; font-size: 14px; }
+.available::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #4cc38a; }
 .hero h1 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1.04; max-width: 15ch; margin-top: 22px; color: #fff; }
 .hero .lead { font-size: clamp(17px, 1.6vw, 19px); color: #d8deeb; max-width: 60ch; margin-top: 18px; }
 .hero .lead-note { color: #ffc9c1; font-weight: 600; margin-top: 10px; }
+.get { display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin-top: 28px; padding: 15px 26px; border-radius: 16px; background: var(--coral); color: var(--navy); font: 800 19px/1.2 var(--head); text-decoration: none; }
+.get:hover { background: #ff8a7d; }
+.get svg { flex: none; width: 23px; height: 23px; }
+.hero a:focus-visible { outline-color: #fff; border-radius: 16px; }
+/* Ticket with the QR code: the same paper as the boarding pass, torn along a dashed line above the text.
+   5 px per module (33 + 2 x 4 of margin = 41 modules), so the code is sharp. Phones get the button instead:
+   a code on the phone's own screen cannot be scanned with it. */
+.ticket { position: relative; width: 245px; display: grid; justify-items: center; background: var(--paper); color: var(--pink); border-radius: 26px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45); text-decoration: none; }
+.hero .ticket:focus-visible { border-radius: 26px; }
+.ticket-top { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 20px 22px 0; }
+.qr { width: 205px; height: 205px; }
+.qr path { fill: #1e2a4a; }
+.ticket-text { position: relative; width: 100%; padding: 15px 22px 20px; border-top: 2px dashed #e2d6cd; font-weight: 600; font-size: 14.5px; line-height: 1.4; text-align: center; text-wrap: balance; }
+.ticket-text::before, .ticket-text::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); }
+.ticket-text::before { left: -12px; } .ticket-text::after { right: -12px; }
+@media (max-width: 720px) {
+  .hero-top { grid-template-columns: minmax(0, 1fr); }
+  .ticket { display: none; }
+  .get { display: flex; }
+}
 .route { position: absolute; inset: auto 0 0 0; height: 70%; pointer-events: none; }
 .route path { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 2; stroke-dasharray: 2 10; stroke-linecap: round; }
 .stage { position: relative; margin-top: clamp(36px, 5vw, 56px); padding-bottom: clamp(48px, 6vw, 72px); display: flex; justify-content: flex-end; }
@@ -177,7 +198,8 @@ p { margin: 0; }
 @media (max-width: 600px) { .plane { display: none; } }
 
 /* boarding pass (always paper-coloured, in both themes) */
-.pass { --paper: #fffdfb; --pink: #1e2a4a; --pmuted: #6a7389; position: relative; width: min(860px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) 210px; background: var(--paper); color: var(--pink); border-radius: 26px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45), 0 2px 0 rgba(255, 255, 255, 0.6) inset; transform: rotate(-1.2deg); }
+.pass, .ticket { --paper: #fffdfb; --pink: #1e2a4a; --pmuted: #6a7389; }
+.pass { position: relative; width: min(860px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) 210px; background: var(--paper); color: var(--pink); border-radius: 26px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45), 0 2px 0 rgba(255, 255, 255, 0.6) inset; transform: rotate(-1.2deg); }
 .pass-main { padding: 26px 28px 24px; display: grid; gap: 18px; }
 .pass-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .pass-brand { display: flex; align-items: center; gap: 8px; font: 600 18px/1 var(--logo); }
